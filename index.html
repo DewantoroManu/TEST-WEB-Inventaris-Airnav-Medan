@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Inventaris - Airnav Medan</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="assets/logo-airnav.png" alt="AirNav Indonesia" class="logo-img">
+                </div>
+                <nav class="nav">
+                    <a href="#dashboard" class="nav-link active">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                    <a href="#items" class="nav-link">
+                        <i class="fas fa-boxes"></i> Data Barang
+                    </a>
+                    <a href="#categories" class="nav-link">
+                        <i class="fas fa-tags"></i> Kategori
+                    </a>
+                    <a href="#reports" class="nav-link">
+                        <i class="fas fa-chart-bar"></i> Laporan
+                    </a>
+                </nav>
+                <div class="user-menu">
+                    <span class="user-name">Admin</span>
+                    <button class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="section active">
+                <h1 class="page-title">Dashboard Inventaris</h1>
+                
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-blue">
+                            <i class="fas fa-boxes"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-items">0</h3>
+                            <p>Total Barang</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-green">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="available-items">0</h3>
+                            <p>Tersedia</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-orange">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="low-stock">0</h3>
+                            <p>Stok Menipis</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-red">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="out-of-stock">0</h3>
+                            <p>Stok Habis</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Items -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Barang Terbaru</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table" id="recent-items-table">
+                                <thead>
+                                    <tr>
+                                        <th>Kode</th>
+                                        <th>Nama Barang</th>
+                                        <th>Kategori</th>
+                                        <th>Stok</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Data akan dimuat dari JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Items Section -->
+            <section id="items-section" class="section">
+                <div class="section-header">
+                    <h1 class="page-title">Data Barang</h1>
+                    <button class="btn btn-primary" onclick="showAddItemModal()">
+                        <i class="fas fa-plus"></i> Tambah Barang
+                    </button>
+                </div>
+
+                <!-- Search and Filter -->
+                <div class="card">
+                    <div class="card-body">
+                        <div class="filter-group">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="search-items" placeholder="Cari barang...">
+                            </div>
+                            <select id="filter-category" class="select">
+                                <option value="">Semua Kategori</option>
+                                <!-- Kategori akan dimuat dari JavaScript -->
+                            </select>
+                            <select id="filter-status" class="select">
+                                <option value="">Semua Status</option>
+                                <option value="available">Tersedia</option>
+                                <option value="low">Stok Menipis</option>
+                                <option value="out">Stok Habis</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Items Table -->
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table" id="items-table">
+                                <thead>
+                                    <tr>
+                                        <th>Kode</th>
+                                        <th>Nama Barang</th>
+                                        <th>Kategori</th>
+                                        <th>Stok</th>
+                                        <th>Lokasi</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Data akan dimuat dari JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section id="categories-section" class="section">
+                <div class="section-header">
+                    <h1 class="page-title">Kategori Barang</h1>
+                    <button class="btn btn-primary" onclick="showAddCategoryModal()">
+                        <i class="fas fa-plus"></i> Tambah Kategori
+                    </button>
+                </div>
+
+                <div class="categories-grid" id="categories-grid">
+                    <!-- Kategori akan dimuat dari JavaScript -->
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports-section" class="section">
+                <h1 class="page-title">Laporan Inventaris</h1>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Generate Laporan</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="report-form">
+                            <div class="form-group">
+                                <label>Jenis Laporan</label>
+                                <select id="report-type" class="select">
+                                    <option value="all">Semua Barang</option>
+                                    <option value="category">Per Kategori</option>
+                                    <option value="low-stock">Stok Menipis</option>
+                                    <option value="movement">Pergerakan Barang</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Periode</label>
+                                <div class="date-range">
+                                    <input type="date" id="report-start-date" class="input">
+                                    <span>s/d</span>
+                                    <input type="date" id="report-end-date" class="input">
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" onclick="generateReport()">
+                                <i class="fas fa-file-export"></i> Generate Laporan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal: Add/Edit Item -->
+    <div id="item-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="item-modal-title">Tambah Barang</h2>
+                <button class="modal-close" onclick="closeModal('item-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="item-form">
+                    <input type="hidden" id="item-id">
+                    <div class="form-group">
+                        <label for="item-code">Kode Barang *</label>
+                        <input type="text" id="item-code" class="input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-name">Nama Barang *</label>
+                        <input type="text" id="item-name" class="input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-category">Kategori *</label>
+                        <select id="item-category" class="select" required>
+                            <option value="">Pilih Kategori</option>
+                            <!-- Kategori akan dimuat dari JavaScript -->
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="item-quantity">Jumlah *</label>
+                            <input type="number" id="item-quantity" class="input" required min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="item-unit">Satuan *</label>
+                            <input type="text" id="item-unit" class="input" required placeholder="pcs, unit, box, dll">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-location">Lokasi</label>
+                        <input type="text" id="item-location" class="input">
+                    </div>
+                    <div class="form-group">
+                        <label for="item-description">Deskripsi</label>
+                        <textarea id="item-description" class="textarea" rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('item-modal')">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add/Edit Category -->
+    <div id="category-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="category-modal-title">Tambah Kategori</h2>
+                <button class="modal-close" onclick="closeModal('category-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="category-form">
+                    <input type="hidden" id="category-id">
+                    <div class="form-group">
+                        <label for="category-name">Nama Kategori *</label>
+                        <input type="text" id="category-name" class="input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category-description">Deskripsi</label>
+                        <textarea id="category-description" class="textarea" rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('category-modal')">Batal</button>
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/database.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
