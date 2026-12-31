@@ -3,269 +3,469 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Inventaris - Airnav Medan</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Sistem Inventaris - AirNav Indonesia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                            950: '#172554'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .modal { display: none; position: fixed; inset: 0; background-color: rgba(0, 0, 0, 0.5); z-index: 1000; align-items: center; justify-content: center; }
+        .modal.active { display: flex !important; }
+        .hidden { display: none !important; }
+        .section { display: none; }
+        .section.active { display: block; }
+        .nav-link.active { background-color: rgb(30, 64, 175) !important; color: white !important; }
+    </style>
 </head>
-<body>
-    <!-- Header -->
-    <header class="header">
-        <div class="container">
-            <div class="header-content">
-                <div class="logo">
-                    <img src="assets/logo-airnav.png" alt="AirNav Indonesia" class="logo-img">
-                </div>
-                <nav class="nav">
-                    <a href="#dashboard" class="nav-link active">
-                        <i class="fas fa-home"></i> Dashboard
-                    </a>
-                    <a href="#items" class="nav-link">
-                        <i class="fas fa-boxes"></i> Data Barang
-                    </a>
-                    <a href="#categories" class="nav-link">
-                        <i class="fas fa-tags"></i> Kategori
-                    </a>
-                    <a href="#reports" class="nav-link">
-                        <i class="fas fa-chart-bar"></i> Laporan
-                    </a>
-                </nav>
-                <div class="user-menu">
-                    <span class="user-name">Admin</span>
-                    <button class="btn-logout">
-                        <i class="fas fa-sign-out-alt"></i>
-                    </button>
-                </div>
+<body class="bg-gray-100">
+    <!-- Sidebar Navigation -->
+    <aside class="fixed top-0 left-0 w-64 h-screen bg-gradient-to-b from-blue-900 via-blue-950 to-blue-900 shadow-2xl z-50">
+        <!-- Logo Section -->
+        <div class="p-6 border-b border-blue-800">
+            <div class="flex items-center justify-center">
+                <img src="assets/logo-airnav.png" alt="AirNav Indonesia" class="h-14 w-auto">
             </div>
         </div>
-    </header>
 
-    <!-- Main Content -->
-    <main class="main">
-        <div class="container">
+        <!-- Navigation Menu -->
+        <nav class="mt-8 px-4">
+            <a href="#dashboard" class="nav-link active flex items-center px-4 py-3.5 mb-2 text-white rounded-lg transition-all duration-200 hover:bg-blue-800">
+                <i class="fas fa-home w-5 text-lg"></i>
+                <span class="ml-3 font-medium">Dashboard</span>
+            </a>
+            <a href="#items" class="nav-link flex items-center px-4 py-3.5 mb-2 text-blue-200 rounded-lg transition-all duration-200 hover:bg-blue-800 hover:text-white">
+                <i class="fas fa-boxes w-5 text-lg"></i>
+                <span class="ml-3 font-medium">Data Barang</span>
+            </a>
+            <a href="#transactions" class="nav-link flex items-center px-4 py-3.5 mb-2 text-blue-200 rounded-lg transition-all duration-200 hover:bg-blue-800 hover:text-white">
+                <i class="fas fa-exchange-alt w-5 text-lg"></i>
+                <span class="ml-3 font-medium">Transaksi</span>
+            </a>
+            <a href="#categories" class="nav-link flex items-center px-4 py-3.5 mb-2 text-blue-200 rounded-lg transition-all duration-200 hover:bg-blue-800 hover:text-white">
+                <i class="fas fa-tags w-5 text-lg"></i>
+                <span class="ml-3 font-medium">Kategori</span>
+            </a>
+            <a href="#reports" class="nav-link flex items-center px-4 py-3.5 mb-2 text-blue-200 rounded-lg transition-all duration-200 hover:bg-blue-800 hover:text-white">
+                <i class="fas fa-chart-bar w-5 text-lg"></i>
+                <span class="ml-3 font-medium">Laporan</span>
+            </a>
+        </nav>
+
+        <!-- User Section -->
+        <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-blue-800">
+            <div class="flex items-center justify-between px-4 py-3 bg-blue-800/50 rounded-lg backdrop-blur-sm">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center ring-2 ring-blue-400">
+                        <i class="fas fa-user text-white"></i>
+                    </div>
+                    <span class="ml-3 text-white font-medium user-name">Admin</span>
+                </div>
+                <button class="btn-logout text-blue-200 hover:text-white transition-colors p-2">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="ml-64 min-h-screen">
+        <!-- Top Header -->
+        <header class="bg-white shadow-sm sticky top-0 z-40 border-b border-gray-200">
+            <div class="px-8 py-5">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-2xl font-bold text-blue-900" id="page-title">Dashboard Inventaris</h2>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-gray-600 text-sm font-medium" id="current-date"></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="p-8">
             <!-- Dashboard Section -->
             <section id="dashboard-section" class="section active">
-                <h1 class="page-title">Dashboard Inventaris</h1>
-                
                 <!-- Statistics Cards -->
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-icon bg-blue">
-                            <i class="fas fa-boxes"></i>
-                        </div>
-                        <div class="stat-info">
-                            <h3 id="total-items">0</h3>
-                            <p>Total Barang</p>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon bg-green">
-                            <i class="fas fa-check-circle"></i>
-                        </div>
-                        <div class="stat-info">
-                            <h3 id="available-items">0</h3>
-                            <p>Tersedia</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="flex items-center">
+                            <div class="p-4 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl shadow-lg">
+                                <i class="fas fa-boxes text-white text-3xl"></i>
+                            </div>
+                            <div class="ml-5">
+                                <h3 class="text-3xl font-bold text-gray-800" id="total-items">0</h3>
+                                <p class="text-gray-600 text-sm font-medium">Total Barang</p>
+                            </div>
                         </div>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-icon bg-orange">
-                            <i class="fas fa-exclamation-triangle"></i>
-                        </div>
-                        <div class="stat-info">
-                            <h3 id="low-stock">0</h3>
-                            <p>Stok Menipis</p>
+                    
+                    <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="flex items-center">
+                            <div class="p-4 bg-gradient-to-br from-green-500 to-green-700 rounded-xl shadow-lg">
+                                <i class="fas fa-check-circle text-white text-3xl"></i>
+                            </div>
+                            <div class="ml-5">
+                                <h3 class="text-3xl font-bold text-gray-800" id="available-items">0</h3>
+                                <p class="text-gray-600 text-sm font-medium">Tersedia</p>
+                            </div>
                         </div>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-icon bg-red">
-                            <i class="fas fa-times-circle"></i>
+                    
+                    <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="flex items-center">
+                            <div class="p-4 bg-gradient-to-br from-yellow-500 to-orange-600 rounded-xl shadow-lg">
+                                <i class="fas fa-exclamation-triangle text-white text-3xl"></i>
+                            </div>
+                            <div class="ml-5">
+                                <h3 class="text-3xl font-bold text-gray-800" id="low-stock">0</h3>
+                                <p class="text-gray-600 text-sm font-medium">Stok Menipis</p>
+                            </div>
                         </div>
-                        <div class="stat-info">
-                            <h3 id="out-of-stock">0</h3>
-                            <p>Stok Habis</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="flex items-center">
+                            <div class="p-4 bg-gradient-to-br from-red-500 to-red-700 rounded-xl shadow-lg">
+                                <i class="fas fa-times-circle text-white text-3xl"></i>
+                            </div>
+                            <div class="ml-5">
+                                <h3 class="text-3xl font-bold text-gray-800" id="out-of-stock">0</h3>
+                                <p class="text-gray-600 text-sm font-medium">Stok Habis</p>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Recent Items -->
-                <div class="card">
-                    <div class="card-header">
-                        <h2>Barang Terbaru</h2>
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="px-6 py-5 border-b border-gray-200 bg-gradient-to-r from-blue-50 to-white">
+                        <h2 class="text-xl font-bold text-blue-900">Barang Terbaru</h2>
                     </div>
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table" id="recent-items-table">
-                                <thead>
-                                    <tr>
-                                        <th>Kode</th>
-                                        <th>Nama Barang</th>
-                                        <th>Kategori</th>
-                                        <th>Stok</th>
-                                        <th>Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <!-- Data akan dimuat dari JavaScript -->
-                                </tbody>
-                            </table>
-                        </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200" id="recent-items-table">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Kode</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Nama Barang</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Kategori</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Stok</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <!-- Data akan dimuat dari JavaScript -->
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </section>
 
             <!-- Items Section -->
             <section id="items-section" class="section">
-                <div class="section-header">
-                    <h1 class="page-title">Data Barang</h1>
-                    <button class="btn btn-primary" onclick="showAddItemModal()">
-                        <i class="fas fa-plus"></i> Tambah Barang
+                <div class="flex flex-wrap gap-3 mb-6">
+                    <button onclick="showAddItemModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-medium shadow-md hover:shadow-lg transition-all duration-200 flex items-center gap-2">
+                        <i class="fas fa-plus"></i> Tambah Barang Baru
                     </button>
                 </div>
 
                 <!-- Search and Filter -->
-                <div class="card">
-                    <div class="card-body">
-                        <div class="filter-group">
-                            <div class="search-box">
-                                <i class="fas fa-search"></i>
-                                <input type="text" id="search-items" placeholder="Cari barang...">
-                            </div>
-                            <select id="filter-category" class="select">
-                                <option value="">Semua Kategori</option>
-                                <!-- Kategori akan dimuat dari JavaScript -->
-                            </select>
-                            <select id="filter-status" class="select">
-                                <option value="">Semua Status</option>
-                                <option value="available">Tersedia</option>
-                                <option value="low">Stok Menipis</option>
-                                <option value="out">Stok Habis</option>
-                            </select>
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="relative">
+                            <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" id="search-items" placeholder="Cari barang..." class="w-full pl-11 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
                         </div>
+                        <select id="filter-category" class="px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            <option value="">Semua Kategori</option>
+                        </select>
+                        <select id="filter-status" class="px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            <option value="">Semua Status</option>
+                            <option value="available">Tersedia</option>
+                            <option value="low">Stok Menipis</option>
+                            <option value="out">Stok Habis</option>
+                        </select>
                     </div>
                 </div>
 
                 <!-- Items Table -->
-                <div class="card">
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table" id="items-table">
-                                <thead>
-                                    <tr>
-                                        <th>Kode</th>
-                                        <th>Nama Barang</th>
-                                        <th>Kategori</th>
-                                        <th>Stok</th>
-                                        <th>Lokasi</th>
-                                        <th>Status</th>
-                                        <th>Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <!-- Data akan dimuat dari JavaScript -->
-                                </tbody>
-                            </table>
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200" id="items-table">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Kode</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Nama Barang</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Kategori</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Stok</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Lokasi</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <!-- Data akan dimuat dari JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transactions Section -->
+            <section id="transactions-section" class="section">
+                <div class="flex flex-wrap gap-3 mb-6">
+                    <button onclick="showTransactionModal('in')" class="bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 rounded-lg font-medium shadow-md hover:shadow-lg transition-all duration-200 flex items-center gap-2">
+                        <i class="fas fa-arrow-down"></i> Barang Masuk
+                    </button>
+                    <button onclick="showTransactionModal('out')" class="bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-lg font-medium shadow-md hover:shadow-lg transition-all duration-200 flex items-center gap-2">
+                        <i class="fas fa-arrow-up"></i> Barang Keluar
+                    </button>
+                </div>
+
+                <!-- Transaction Filter -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="relative">
+                            <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" id="search-transactions" placeholder="Cari transaksi..." class="w-full pl-11 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
                         </div>
+                        <select id="filter-transaction-type" class="px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            <option value="">Semua Jenis</option>
+                            <option value="in">Barang Masuk</option>
+                            <option value="out">Barang Keluar</option>
+                        </select>
+                        <select id="filter-transaction-status" class="px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            <option value="">Semua Status</option>
+                            <option value="stok_baru">Stok Baru</option>
+                            <option value="pengambilan">Pengambilan</option>
+                            <option value="peminjaman">Peminjaman</option>
+                            <option value="pengembalian">Pengembalian</option>
+                            <option value="barang_rusak">Barang Rusak</option>
+                        </select>
+                        <input type="date" id="filter-transaction-date" class="px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                    </div>
+                </div>
+
+                <!-- Transactions Table -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200" id="transactions-table">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">ID Transaksi</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Tanggal</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Kode Barang</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Nama Barang</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Jenis</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Jumlah</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Keterangan</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <!-- Data akan dimuat dari JavaScript -->
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </section>
 
             <!-- Categories Section -->
             <section id="categories-section" class="section">
-                <div class="section-header">
-                    <h1 class="page-title">Kategori Barang</h1>
-                    <button class="btn btn-primary" onclick="showAddCategoryModal()">
+                <div class="mb-6">
+                    <button onclick="showAddCategoryModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg font-medium shadow-md hover:shadow-lg transition-all duration-200 flex items-center gap-2">
                         <i class="fas fa-plus"></i> Tambah Kategori
                     </button>
                 </div>
 
-                <div class="categories-grid" id="categories-grid">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="categories-grid">
                     <!-- Kategori akan dimuat dari JavaScript -->
                 </div>
             </section>
 
             <!-- Reports Section -->
             <section id="reports-section" class="section">
-                <h1 class="page-title">Laporan Inventaris</h1>
-
-                <div class="card">
-                    <div class="card-header">
-                        <h2>Generate Laporan</h2>
-                    </div>
-                    <div class="card-body">
-                        <div class="report-form">
-                            <div class="form-group">
-                                <label>Jenis Laporan</label>
-                                <select id="report-type" class="select">
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="max-w-2xl">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Generate Laporan</h3>
+                        
+                        <div class="space-y-5">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Jenis Laporan</label>
+                                <select id="report-type" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
                                     <option value="all">Semua Barang</option>
                                     <option value="category">Per Kategori</option>
                                     <option value="low-stock">Stok Menipis</option>
                                     <option value="movement">Pergerakan Barang</option>
                                 </select>
                             </div>
-                            <div class="form-group">
-                                <label>Periode</label>
-                                <div class="date-range">
-                                    <input type="date" id="report-start-date" class="input">
-                                    <span>s/d</span>
-                                    <input type="date" id="report-end-date" class="input">
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Periode</label>
+                                <div class="flex items-center gap-3">
+                                    <input type="date" id="report-start-date" class="flex-1 px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                                    <span class="text-gray-500 font-medium">s/d</span>
+                                    <input type="date" id="report-end-date" class="flex-1 px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
                                 </div>
                             </div>
-                            <button class="btn btn-primary" onclick="generateReport()">
+                            
+                            <button onclick="generateReport()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium shadow-md hover:shadow-lg transition-all duration-200 flex items-center gap-2 mt-4">
                                 <i class="fas fa-file-export"></i> Generate Laporan
                             </button>
                         </div>
                     </div>
                 </div>
             </section>
-        </div>
-    </main>
+        </main>
+    </div>
 
     <!-- Modal: Add/Edit Item -->
     <div id="item-modal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 id="item-modal-title">Tambah Barang</h2>
-                <button class="modal-close" onclick="closeModal('item-modal')">&times;</button>
+        <div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl m-4">
+            <div class="px-6 py-5 border-b border-gray-200 flex justify-between items-center bg-gradient-to-r from-blue-50 to-white">
+                <h2 class="text-xl font-bold text-blue-900" id="item-modal-title">Tambah Barang</h2>
+                <button onclick="closeModal('item-modal')" class="text-gray-400 hover:text-gray-600 text-2xl font-bold w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors">&times;</button>
             </div>
-            <div class="modal-body">
+            <div class="p-6">
                 <form id="item-form">
                     <input type="hidden" id="item-id">
-                    <div class="form-group">
-                        <label for="item-code">Kode Barang *</label>
-                        <input type="text" id="item-code" class="input" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="item-name">Nama Barang *</label>
-                        <input type="text" id="item-name" class="input" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="item-category">Kategori *</label>
-                        <select id="item-category" class="select" required>
-                            <option value="">Pilih Kategori</option>
-                            <!-- Kategori akan dimuat dari JavaScript -->
-                        </select>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="item-quantity">Jumlah *</label>
-                            <input type="number" id="item-quantity" class="input" required min="0">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Kode Barang *</label>
+                            <input type="text" id="item-code" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
                         </div>
-                        <div class="form-group">
-                            <label for="item-unit">Satuan *</label>
-                            <input type="text" id="item-unit" class="input" required placeholder="pcs, unit, box, dll">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Barang *</label>
+                            <input type="text" id="item-name" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Kategori *</label>
+                            <select id="item-category" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                                <option value="">Pilih Kategori</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Jumlah *</label>
+                                <input type="number" id="item-quantity" required min="0" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Satuan *</label>
+                                <input type="text" id="item-unit" required placeholder="pcs, unit, box, dll" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Lokasi</label>
+                            <input type="text" id="item-location" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Deskripsi</label>
+                            <textarea id="item-description" rows="3" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"></textarea>
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label for="item-location">Lokasi</label>
-                        <input type="text" id="item-location" class="input">
+                    <div class="flex justify-end gap-3 mt-6">
+                        <button type="button" onclick="closeModal('item-modal')" class="px-5 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium transition-colors">Batal</button>
+                        <button type="submit" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors">Simpan</button>
                     </div>
-                    <div class="form-group">
-                        <label for="item-description">Deskripsi</label>
-                        <textarea id="item-description" class="textarea" rows="3"></textarea>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Transaction (Barang Masuk/Keluar) -->
+    <div id="transaction-modal" class="modal">
+        <div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl m-4">
+            <div class="px-6 py-5 border-b border-gray-200 flex justify-between items-center bg-gradient-to-r from-blue-50 to-white">
+                <h2 class="text-xl font-bold text-blue-900" id="transaction-modal-title">Barang Masuk</h2>
+                <button onclick="closeModal('transaction-modal')" class="text-gray-400 hover:text-gray-600 text-2xl font-bold w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors">&times;</button>
+            </div>
+            <div class="p-6">
+                <form id="transaction-form">
+                    <input type="hidden" id="transaction-id">
+                    <input type="hidden" id="transaction-type">
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Pilih Barang *</label>
+                            <select id="transaction-item" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                                <option value="">Pilih Barang</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Jumlah *</label>
+                                <input type="number" id="transaction-quantity" required min="1" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Tanggal *</label>
+                                <input type="date" id="transaction-date" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Status Transaksi *</label>
+                            <select id="transaction-status" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                                <option value="">Pilih Status</option>
+                                <option value="stok_baru">Stok Baru</option>
+                                <option value="peminjaman">Peminjaman</option>
+                                <option value="pengembalian">Pengembalian</option>
+                                <option value="barang_rusak">Barang Rusak</option>
+                            </select>
+                        </div>
+
+                        <!-- Field untuk peminjaman -->
+                        <div id="borrower-fields" class="hidden space-y-4 p-4 bg-blue-50 rounded-lg">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Peminjam *</label>
+                                <input type="text" id="borrower-name" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Unit/Departemen</label>
+                                <input type="text" id="borrower-department" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Estimasi Pengembalian</label>
+                                <input type="date" id="expected-return-date" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            </div>
+                        </div>
+
+                        <!-- Field untuk barang rusak -->
+                        <div id="damage-fields" class="hidden p-4 bg-red-50 rounded-lg">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Deskripsi Kerusakan *</label>
+                            <textarea id="damage-description" rows="3" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Keterangan</label>
+                            <textarea id="transaction-notes" rows="3" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"></textarea>
+                        </div>
                     </div>
-                    <div class="form-actions">
-                        <button type="button" class="btn btn-secondary" onclick="closeModal('item-modal')">Batal</button>
-                        <button type="submit" class="btn btn-primary">Simpan</button>
+
+                    <div class="flex justify-end gap-3 mt-6">
+                        <button type="button" onclick="closeModal('transaction-modal')" class="px-5 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium transition-colors">Batal</button>
+                        <button type="submit" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors">Simpan</button>
                     </div>
                 </form>
             </div>
@@ -274,25 +474,27 @@
 
     <!-- Modal: Add/Edit Category -->
     <div id="category-modal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 id="category-modal-title">Tambah Kategori</h2>
-                <button class="modal-close" onclick="closeModal('category-modal')">&times;</button>
+        <div class="bg-white rounded-xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl m-4">
+            <div class="px-6 py-5 border-b border-gray-200 flex justify-between items-center bg-gradient-to-r from-blue-50 to-white">
+                <h2 class="text-xl font-bold text-blue-900" id="category-modal-title">Tambah Kategori</h2>
+                <button onclick="closeModal('category-modal')" class="text-gray-400 hover:text-gray-600 text-2xl font-bold w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors">&times;</button>
             </div>
-            <div class="modal-body">
+            <div class="p-6">
                 <form id="category-form">
                     <input type="hidden" id="category-id">
-                    <div class="form-group">
-                        <label for="category-name">Nama Kategori *</label>
-                        <input type="text" id="category-name" class="input" required>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Kategori *</label>
+                            <input type="text" id="category-name" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Deskripsi</label>
+                            <textarea id="category-description" rows="3" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"></textarea>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="category-description">Deskripsi</label>
-                        <textarea id="category-description" class="textarea" rows="3"></textarea>
-                    </div>
-                    <div class="form-actions">
-                        <button type="button" class="btn btn-secondary" onclick="closeModal('category-modal')">Batal</button>
-                        <button type="submit" class="btn btn-primary">Simpan</button>
+                    <div class="flex justify-end gap-3 mt-6">
+                        <button type="button" onclick="closeModal('category-modal')" class="px-5 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium transition-colors">Batal</button>
+                        <button type="submit" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors">Simpan</button>
                     </div>
                 </form>
             </div>
@@ -300,7 +502,20 @@
     </div>
 
     <!-- Scripts -->
+    <script src="js/tailwind-helper.js"></script>
     <script src="js/database.js"></script>
     <script src="js/app.js"></script>
+    <script>
+        // Update current date
+        const dateElement = document.getElementById('current-date');
+        if (dateElement) {
+            dateElement.textContent = new Date().toLocaleDateString('id-ID', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+    </script>
 </body>
 </html>

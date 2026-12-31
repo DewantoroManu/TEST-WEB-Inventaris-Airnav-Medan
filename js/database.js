@@ -267,6 +267,25 @@ class Database {
         }
     }
 
+    // Add transaction without updating stock (untuk barang baru)
+    async addTransactionWithoutStockUpdate(transactionData) {
+        try {
+            const transactions = await this.getTransactions();
+            const newTransaction = {
+                id: 'TRX' + Date.now(),
+                ...transactionData,
+                createdAt: new Date().toISOString()
+            };
+            transactions.push(newTransaction);
+            localStorage.setItem('transactions', JSON.stringify(transactions));
+
+            return { success: true, data: newTransaction };
+        } catch (error) {
+            console.error('Error adding transaction:', error);
+            return { success: false, message: error.message };
+        }
+    }
+
     async getTransaction(id) {
         try {
             const transactions = await this.getTransactions();

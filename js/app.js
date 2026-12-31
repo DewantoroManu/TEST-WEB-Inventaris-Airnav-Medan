@@ -32,10 +32,28 @@ function setupNavigation() {
             e.preventDefault();
             
             // Remove active class from all links
-            navLinks.forEach(l => l.classList.remove('active'));
+            navLinks.forEach(l => {
+                l.classList.remove('active', 'bg-blue-800', 'text-white');
+                l.classList.add('text-blue-200');
+            });
             
             // Add active class to clicked link
-            this.classList.add('active');
+            this.classList.add('active', 'bg-blue-800', 'text-white');
+            this.classList.remove('text-blue-200');
+            
+            // Update page title
+            const target = this.getAttribute('href').substring(1);
+            const titles = {
+                'dashboard': 'Dashboard Inventaris',
+                'items': 'Data Barang',
+                'transactions': 'Transaksi Barang',
+                'categories': 'Kategori Barang',
+                'reports': 'Laporan Inventaris'
+            };
+            const pageTitle = document.getElementById('page-title');
+            if (pageTitle && titles[target]) {
+                pageTitle.textContent = titles[target];
+            }
             
             // Hide all sections
             document.querySelectorAll('.section').forEach(section => {
@@ -43,7 +61,6 @@ function setupNavigation() {
             });
             
             // Show corresponding section
-            const target = this.getAttribute('href').substring(1);
             const targetSection = document.getElementById(target + '-section');
             if (targetSection) {
                 targetSection.classList.add('active');
@@ -99,13 +116,19 @@ async function loadDashboard() {
         const category = categories.find(cat => cat.id === item.categoryId);
         const status = getStockStatus(item.quantity);
         
+        const badgeClasses = {
+            'danger': 'bg-red-100 text-red-800 px-3 py-1 rounded-full text-xs font-semibold',
+            'warning': 'bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-xs font-semibold',
+            'success': 'bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold'
+        };
+        
         tbody.innerHTML += `
-            <tr>
-                <td>${item.code}</td>
-                <td>${item.name}</td>
-                <td>${category ? category.name : '-'}</td>
-                <td>${item.quantity} ${item.unit}</td>
-                <td><span class="badge badge-${status.class}">${status.text}</span></td>
+            <tr class="hover:bg-gray-50 transition-colors">
+                <td class="px-6 py-4 text-sm font-medium text-gray-900">${item.code}</td>
+                <td class="px-6 py-4 text-sm text-gray-900">${item.name}</td>
+                <td class="px-6 py-4 text-sm text-gray-600">${category ? category.name : '-'}</td>
+                <td class="px-6 py-4 text-sm text-gray-900 font-medium">${item.quantity} ${item.unit}</td>
+                <td class="px-6 py-4"><span class="${badgeClasses[status.class]}">${status.text}</span></td>
             </tr>
         `;
     });
@@ -140,7 +163,7 @@ function displayItems(items) {
     tbody.innerHTML = '';
     
     if (items.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="text-center">Tidak ada data barang</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" class="px-6 py-8 text-center text-gray-500">Tidak ada data barang</td></tr>';
         return;
     }
     
@@ -149,20 +172,26 @@ function displayItems(items) {
         const category = categories.find(cat => cat.id === item.categoryId);
         const status = getStockStatus(item.quantity);
         
+        const badgeClasses = {
+            'danger': 'bg-red-100 text-red-800 px-3 py-1 rounded-full text-xs font-semibold',
+            'warning': 'bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-xs font-semibold',
+            'success': 'bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold'
+        };
+        
         tbody.innerHTML += `
-            <tr>
-                <td>${item.code}</td>
-                <td>${item.name}</td>
-                <td>${category ? category.name : '-'}</td>
-                <td>${item.quantity} ${item.unit}</td>
-                <td>${item.location || '-'}</td>
-                <td><span class="badge badge-${status.class}">${status.text}</span></td>
-                <td>
-                    <div class="action-buttons">
-                        <button class="btn btn-sm btn-primary" onclick="editItem('${item.id}')">
+            <tr class="hover:bg-gray-50 transition-colors">
+                <td class="px-6 py-4 text-sm font-medium text-gray-900">${item.code}</td>
+                <td class="px-6 py-4 text-sm text-gray-900">${item.name}</td>
+                <td class="px-6 py-4 text-sm text-gray-600">${category ? category.name : '-'}</td>
+                <td class="px-6 py-4 text-sm text-gray-900 font-medium">${item.quantity} ${item.unit}</td>
+                <td class="px-6 py-4 text-sm text-gray-600">${item.location || '-'}</td>
+                <td class="px-6 py-4"><span class="${badgeClasses[status.class]}">${status.text}</span></td>
+                <td class="px-6 py-4">
+                    <div class="flex gap-2">
+                        <button onclick="editItem('${item.id}')" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg text-sm font-medium transition-colors shadow-sm">
                             <i class="fas fa-edit"></i>
                         </button>
-                        <button class="btn btn-sm btn-danger" onclick="deleteItem('${item.id}')">
+                        <button onclick="deleteItem('${item.id}')" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg text-sm font-medium transition-colors shadow-sm">
                             <i class="fas fa-trash"></i>
                         </button>
                     </div>
@@ -198,9 +227,21 @@ function displayTransactions(transactions) {
     tbody.innerHTML = '';
     
     if (transactions.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="9" class="text-center">Tidak ada data transaksi</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" class="px-6 py-8 text-center text-gray-500">Tidak ada data transaksi</td></tr>';
         return;
     }
+    
+    const typeBadgeClasses = {
+        'success': 'bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1',
+        'danger': 'bg-red-100 text-red-800 px-3 py-1 rounded-full text-xs font-semibold inline-flex items-center gap-1'
+    };
+    
+    const statusBadgeClasses = {
+        'success': 'bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold',
+        'warning': 'bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-xs font-semibold',
+        'danger': 'bg-red-100 text-red-800 px-3 py-1 rounded-full text-xs font-semibold',
+        'secondary': 'bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-xs font-semibold'
+    };
     
     transactions.reverse().forEach(async trx => {
         const item = await db.getItem(trx.itemId);
@@ -209,23 +250,24 @@ function displayTransactions(transactions) {
         const typeText = trx.type === 'in' ? 'Masuk' : 'Keluar';
         
         const statusText = getTransactionStatusText(trx.status);
+        const statusClass = getStatusBadgeClass(trx.status);
         
         tbody.innerHTML += `
-            <tr>
-                <td>${trx.id}</td>
-                <td>${formatDate(trx.date)}</td>
-                <td>${item ? item.code : '-'}</td>
-                <td>${item ? item.name : '-'}</td>
-                <td>
-                    <span class="badge badge-${typeClass}">
+            <tr class="hover:bg-gray-50 transition-colors">
+                <td class="px-6 py-4 text-sm font-medium text-gray-900">${trx.id}</td>
+                <td class="px-6 py-4 text-sm text-gray-600">${formatDate(trx.date)}</td>
+                <td class="px-6 py-4 text-sm font-medium text-gray-900">${item ? item.code : '-'}</td>
+                <td class="px-6 py-4 text-sm text-gray-900">${item ? item.name : '-'}</td>
+                <td class="px-6 py-4">
+                    <span class="${typeBadgeClasses[typeClass]}">
                         <i class="fas fa-${typeIcon}"></i> ${typeText}
                     </span>
                 </td>
-                <td>${trx.quantity}</td>
-                <td><span class="badge badge-${getStatusBadgeClass(trx.status)}">${statusText}</span></td>
-                <td>${trx.notes || '-'}</td>
-                <td>
-                    <button class="btn btn-sm btn-primary" onclick="viewTransaction('${trx.id}')">
+                <td class="px-6 py-4 text-sm font-medium text-gray-900">${trx.quantity}</td>
+                <td class="px-6 py-4"><span class="${statusBadgeClasses[statusClass]}">${statusText}</span></td>
+                <td class="px-6 py-4 text-sm text-gray-600">${trx.notes || '-'}</td>
+                <td class="px-6 py-4">
+                    <button onclick="viewTransaction('${trx.id}')" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg text-sm font-medium transition-colors shadow-sm">
                         <i class="fas fa-eye"></i>
                     </button>
                 </td>
@@ -237,6 +279,7 @@ function displayTransactions(transactions) {
 function getTransactionStatusText(status) {
     const statusMap = {
         'stok_baru': 'Stok Baru',
+        'pengambilan': 'Pengambilan',
         'peminjaman': 'Peminjaman',
         'pengembalian': 'Pengembalian',
         'barang_rusak': 'Barang Rusak'
@@ -247,6 +290,7 @@ function getTransactionStatusText(status) {
 function getStatusBadgeClass(status) {
     const classMap = {
         'stok_baru': 'success',
+        'pengambilan': 'secondary',
         'peminjaman': 'warning',
         'pengembalian': 'success',
         'barang_rusak': 'danger'
@@ -259,9 +303,24 @@ async function showTransactionModal(type) {
     const title = document.getElementById('transaction-modal-title');
     const form = document.getElementById('transaction-form');
     const transactionType = document.getElementById('transaction-type');
+    const statusSelect = document.getElementById('transaction-status');
     
     title.textContent = type === 'in' ? 'Barang Masuk' : 'Barang Keluar';
     transactionType.value = type;
+    
+    // Update status options based on transaction type
+    statusSelect.innerHTML = '<option value="">Pilih Status</option>';
+    
+    if (type === 'in') {
+        // Barang Masuk: Hanya Stok Baru dan Pengembalian
+        statusSelect.innerHTML += '<option value="stok_baru">Stok Baru</option>';
+        statusSelect.innerHTML += '<option value="pengembalian">Pengembalian</option>';
+    } else {
+        // Barang Keluar: Pengambilan, Peminjaman, dan Barang Rusak
+        statusSelect.innerHTML += '<option value="pengambilan">Pengambilan</option>';
+        statusSelect.innerHTML += '<option value="peminjaman">Peminjaman</option>';
+        statusSelect.innerHTML += '<option value="barang_rusak">Barang Rusak</option>';
+    }
     
     // Load items for select
     const items = await db.getItems();
@@ -278,6 +337,17 @@ async function showTransactionModal(type) {
     // Reset form
     form.reset();
     transactionType.value = type;
+    
+    // Reload status options after reset
+    statusSelect.innerHTML = '<option value="">Pilih Status</option>';
+    if (type === 'in') {
+        statusSelect.innerHTML += '<option value="stok_baru">Stok Baru</option>';
+        statusSelect.innerHTML += '<option value="pengembalian">Pengembalian</option>';
+    } else {
+        statusSelect.innerHTML += '<option value="pengambilan">Pengambilan</option>';
+        statusSelect.innerHTML += '<option value="peminjaman">Peminjaman</option>';
+        statusSelect.innerHTML += '<option value="barang_rusak">Barang Rusak</option>';
+    }
     
     // Show modal
     modal.classList.add('active');
@@ -300,7 +370,7 @@ async function loadCategories() {
     grid.innerHTML = '';
     
     if (categories.length === 0) {
-        grid.innerHTML = '<p>Tidak ada data kategori</p>';
+        grid.innerHTML = '<p class="text-gray-500 text-center col-span-full py-8">Tidak ada data kategori</p>';
         return;
     }
     
@@ -308,21 +378,21 @@ async function loadCategories() {
         const itemCount = items.filter(item => item.categoryId === cat.id).length;
         
         grid.innerHTML += `
-            <div class="category-card">
-                <div class="category-header">
-                    <h3>${cat.name}</h3>
-                    <div class="category-actions">
-                        <button class="btn btn-sm btn-primary" onclick="editCategory('${cat.id}')">
+            <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-lg font-bold text-gray-800">${cat.name}</h3>
+                    <div class="flex gap-2">
+                        <button onclick="editCategory('${cat.id}')" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg text-sm font-medium transition-colors shadow-sm">
                             <i class="fas fa-edit"></i>
                         </button>
-                        <button class="btn btn-sm btn-danger" onclick="deleteCategory('${cat.id}')">
+                        <button onclick="deleteCategory('${cat.id}')" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg text-sm font-medium transition-colors shadow-sm">
                             <i class="fas fa-trash"></i>
                         </button>
                     </div>
                 </div>
-                <div class="category-info">
-                    <p>${cat.description || 'Tidak ada deskripsi'}</p>
-                    <span class="category-count">${itemCount} Barang</span>
+                <p class="text-gray-600 text-sm mb-3">${cat.description || 'Tidak ada deskripsi'}</p>
+                <div class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">
+                    ${itemCount} Barang
                 </div>
             </div>
         `;
@@ -334,7 +404,7 @@ async function loadCategories() {
 // ==========================================
 
 function showAddItemModal() {
-    document.getElementById('item-modal-title').textContent = 'Tambah Barang';
+    document.getElementById('item-modal-title').textContent = 'Tambah Barang Baru';
     document.getElementById('item-form').reset();
     document.getElementById('item-id').value = '';
     document.getElementById('item-modal').classList.add('active');
@@ -406,6 +476,10 @@ function closeModal(modalId) {
 }
 
 // ==========================================
+// QUICK TRANSACTION FUNCTIONS (PENGAMBILAN & PEMINJAMAN)
+// ==========================================
+
+// ==========================================
 // FORM HANDLERS
 // ==========================================
 
@@ -427,13 +501,38 @@ function setupForms() {
         
         let result;
         if (id) {
+            // Update existing item
             result = await db.updateItem(id, itemData);
         } else {
+            // Add new item
             result = await db.addItem(itemData);
+            
+            // Auto-create transaction for new item (Barang Masuk - Stok Baru)
+            if (result.success && result.data) {
+                const transactionData = {
+                    type: 'in',
+                    itemId: result.data.id,
+                    quantity: itemData.quantity,
+                    date: new Date().toISOString().split('T')[0],
+                    status: 'stok_baru',
+                    notes: `Barang baru ditambahkan: ${itemData.name}`,
+                    borrowerName: null,
+                    borrowerDepartment: null,
+                    expectedReturnDate: null,
+                    damageDescription: null
+                };
+                
+                // Create transaction without updating stock (already set when adding item)
+                await db.addTransactionWithoutStockUpdate(transactionData);
+            }
         }
         
         if (result.success) {
-            alert(id ? 'Barang berhasil diupdate' : 'Barang berhasil ditambahkan');
+            if (id) {
+                alert('Barang berhasil diupdate');
+            } else {
+                alert('Barang baru berhasil ditambahkan dan tercatat di transaksi!');
+            }
             closeModal('item-modal');
             loadItems();
             loadDashboard();
