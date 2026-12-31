@@ -46,15 +46,15 @@ Website inventaris internal untuk mengelola barang-barang perusahaan dengan fitu
 ```
 TEST-WEB-Inventaris-Airnav-Medan/
 │
-├── index.html              # Halaman utama
-├── README.md               # Dokumentasi
+├── index.html            
+├── README.md               
 │
 ├── css/
-│   └── style.css           # Styling lengkap
+│   └── style.css          
 │
 └── js/
-    ├── database.js         # Modul database (dengan placeholder untuk koneksi DB)
-    └── app.js              # Logic aplikasi utama
+    ├── database.js         
+    └── app.js             
 ```
 
 ## 🔧 Koneksi Database
