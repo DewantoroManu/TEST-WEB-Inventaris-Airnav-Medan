@@ -198,13 +198,3 @@ Saat mengimplementasikan database:
 3. Tambahkan authorization per role (admin, user)
 4. Validasi input di frontend dan backend
 5. Gunakan HTTPS untuk koneksi aman
-
-## 📞 Support
-
-Untuk pertanyaan atau bantuan, hubungi tim IT Airnav Medan.
-
----
-
-**Version**: 1.0.0  
-**Last Updated**: 2026  
-**Developer**: Internal IT Team
